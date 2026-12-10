@@ -10,12 +10,12 @@ Each half of the keyboard must be flashed separately.
 
 **Left Half:**
 1. Hold the **left inner thumb key** (closest to the center, the ADJUST layer key)
-2. While holding, press **Q**
+2. While holding, press **Tab** (top left corner)
 3. The left half will enter bootloader mode and appear as a USB drive
 
 **Right Half:**
 1. Hold the **right inner thumb key** (closest to the center, the ADJUST/GUI key)
-2. While holding, press **P**
+2. While holding, press **Bksp** (top right corner)
 3. The right half will enter bootloader mode and appear as a USB drive
 
 ### Flashing the Firmware
@@ -28,7 +28,7 @@ Each half of the keyboard must be flashed separately.
 6. The device will automatically reboot with the new firmware
 7. Repeat for the other half
 8. **Important:** After flashing new firmware, clear the Bluetooth profiles to prevent cached behavior:
-   - Hold left inner thumb (ADJUST layer) + press A
+   - Hold left inner thumb (ADJUST layer) + press Esc
    - This clears any cached keyboard state that might conflict with the new firmware
    - Recommended even if you only use USB cable
 
@@ -65,11 +65,11 @@ The keyboard can remember up to 5 Bluetooth devices.
 
 1. Hold either inner thumb key to access ADJUST layer
 2. While holding, press one of the following keys to select a profile:
-   - **W** = Profile 1
-   - **E** = Profile 2
-   - **R** = Profile 3
-   - **T** = Profile 4
-   - **Y** = Profile 5
+   - **Q** = Profile 1
+   - **W** = Profile 2
+   - **E** = Profile 3
+   - **R** = Profile 4
+   - **T** = Profile 5
 3. Release the keys
 4. The keyboard will enter pairing mode for that profile
 5. On your computer/device, search for Bluetooth devices
@@ -81,7 +81,7 @@ The keyboard can remember up to 5 Bluetooth devices.
 **To switch to a different device:**
 
 1. Hold either inner thumb key (ADJUST layer)
-2. Press the corresponding profile key (W/E/R/T/Y)
+2. Press the corresponding profile key (Q/W/E/R/T)
 3. The keyboard will switch to that device
 
 ### Switching Between Bluetooth and USB (Cable)
@@ -105,14 +105,16 @@ The keyboard can remember up to 5 Bluetooth devices.
 **To unpair/clear a profile:**
 
 1. Hold either inner thumb key (ADJUST layer)
-2. While holding, press **A** (this is Bluetooth Clear)
+2. While holding, press **Esc** (this is Bluetooth Clear)
 3. The current profile will be cleared and the keyboard will forget that device
 
-**Note:** This only clears the currently selected profile. To clear all profiles, you need to select each one and clear it individually.
+**Note:** This only clears the currently selected profile. To clear all 5 profiles at once, press ADJUST + **Shift** (Bluetooth Clear All).
 
 ## Keyboard Layout
 
 The keyboard uses a Ferris Sweep-inspired layout with home row mods and multiple layers.
+
+All layers as a picture: https://claude.ai/artifact/BwTP33zq7UwP6TKmTJsER1
 
 ### Thumb Keys (Left to Right)
 
@@ -141,26 +143,23 @@ The keyboard uses a Ferris Sweep-inspired layout with home row mods and multiple
 ### Combos
 
 Press two keys simultaneously to trigger:
-- **E + R** = [
-- **U + I** = ]
-- **C + V** = {
-- **M + ,** = }
 - **J + K** = ESC
-- **K + L** = Backspace
-- **D + F** = Caps Lock
-- **S + D** = Tab
-- **L + ;** = "
-- **J + L** = Enter
-- **Space + Enter** (middle thumbs) = Layer 5
+- **O + P** = "
+- **L + ;** = '
+- **M + ,** = =>
+- **, + .** = _
+- **H + J** = =
+- **N + M** = -
+- **Y + U** = +
 
 ## Layers
 
 - **Layer 0**: Base layer (QWERTY)
 - **Layer 1**: Symbols and navigation
-- **Layer 2**: Numbers and window management (Super+1-5, Alt+1-5)
+- **Layer 2**: Numbers and window management (Alt+1-5)
 - **Layer 3**: Media controls (brightness, volume, playback)
-- **Layer 4**: Navigation (Home, PgDn, PgUp, End, arrow keys, clipboard)
-- **Layer 5**: Function keys (F1-F12)
+- **Human**: plain keys, no hold actions. Turn on and off with ADJUST + H
+- **Game**: like Human, but the left half moves one key to the right, so WASD sits under the home row fingers. T and B are on the outer left column, G on the middle left thumb. Turn on and off with ADJUST + G
 - **ADJUST**: Bluetooth and bootloader controls
 
 ## Building Firmware
@@ -181,12 +180,12 @@ This repository is set up to build automatically using GitHub Actions.
 - Try a different USB port
 
 **Bluetooth not connecting:**
-- Clear the profile (hold inner thumb + A)
+- Clear the profile (hold inner thumb + Esc)
 - Remove "Corne Handwired" from your device's Bluetooth settings
 - Re-pair from scratch
 
 **Keys not working as expected (especially C or comma activating wrong layer):**
-- **FIRST:** Clear the Bluetooth profile even if using USB: Hold left inner thumb + A
+- **FIRST:** Clear the Bluetooth profile even if using USB: Hold left inner thumb + Esc
 - This clears cached keyboard state that can override firmware behavior
 - After clearing profile, unplug and replug USB cable (or power cycle if on Bluetooth)
 - If still not working: Check which Bluetooth profile you're on (try switching profiles)
@@ -194,7 +193,7 @@ This repository is set up to build automatically using GitHub Actions.
 
 **C and comma keys activating Layer 2 instead of Alt:**
 - This is a cached state issue
-- Hold left inner thumb (ADJUST) + press A to clear the Bluetooth profile
+- Hold left inner thumb (ADJUST) + press Esc to clear the Bluetooth profile
 - The fix works immediately even when using USB cable
 - Always clear Bluetooth profiles after flashing new firmware
 
@@ -213,4 +212,4 @@ This was caused by two issues on Ubuntu:
 
 **External Bluetooth adapter (TP-Link UB500):**
 
-The built-in Bluetooth 4.2 adapter on the HP laptop had issues pairing with the NRF52840. Using a TP-Link UB500 (Bluetooth 5.1) adapter resolved connection stability. The keyboard pairing is tied to a specific adapter's MAC address, so if you remove the UB500 you'll need to re-pair the keyboard to the built-in adapter on a different BLE profile (e.g. ADJUST + T for profile 4).
+The built-in Bluetooth 4.2 adapter on the HP laptop had issues pairing with the NRF52840. Using a TP-Link UB500 (Bluetooth 5.1) adapter resolved connection stability. The keyboard pairing is tied to a specific adapter's MAC address, so if you remove the UB500 you'll need to re-pair the keyboard to the built-in adapter on a different BLE profile (e.g. ADJUST + R for profile 4).
