@@ -191,6 +191,12 @@
             layers = <DEFAULT>;
         };
 
+        combo_fat_arrow_fg {
+            key-positions = <16 17>;
+            bindings = <&fat_arrow>;
+            layers = <DEFAULT>;
+        };
+
         combo_under {
             key-positions = <32 33>;
             bindings = <&kp UNDER>;
