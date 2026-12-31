@@ -1,6 +1,14 @@
 # Corne Handwired Keyboard - ZMK Firmware
 
-This repository contains the ZMK firmware configuration for a handwired Corne keyboard with Nice!Nano v2 controllers.
+This repository holds the ZMK firmware and the hardware files (case, build photos, wiring pictures, tested firmware) for my handwired Corne keyboards with nice_nano v2 controllers.
+
+## Builds
+
+- **Flat Corne, MX switches.** `hardware/flat-mx/`, firmware on `main`, shield `corne_handwired`.
+- **Dactyl Corne, MX switches, OLED display on the left half.** `hardware/dactyl-mx/`, firmware on branch `corne-dactyl`, same shield name.
+- **Next build (planned): low-profile Choc switches.**
+
+`hardware/wiring/` holds the SuperMini nRF52840 pinout and matrix layout pictures. Both boards use the same MCU. `prebuilt/` holds `.uf2` files that were flashed and tested.
 
 ## Flashing Firmware (Bootloader)
 
@@ -33,8 +41,8 @@ Each half of the keyboard must be flashed separately.
    - Recommended even if you only use USB cable
 
 **Files:**
-- `corne_handwired_left-nice_nano_v2-zmk.uf2` - for the left half
-- `corne_handwired_right-nice_nano_v2-zmk.uf2` - for the right half
+- `corne_handwired_left-nice_nano__zmk-zmk.uf2` - for the left half
+- `corne_handwired_right-nice_nano__zmk-zmk.uf2` - for the right half
 
 ## Bluetooth Pairing and Management
 
