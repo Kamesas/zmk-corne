@@ -12,8 +12,8 @@
 #define LAYER1  1
 #define LAYER2  2
 #define LAYER3  3
-#define HUMAN   4
-#define GAME    5
+#define LAYER4  4
+#define LAYER5  5
 #define ADJUST  6
 
 / {
@@ -22,17 +22,6 @@
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             bindings = <&kp EQUAL &kp GT>;
-        };
-    };
-
-    behaviors {
-        bm: bottom_row_mods {
-            compatible = "zmk,behavior-hold-tap";
-            #binding-cells = <2>;
-            flavor = "balanced";
-            tapping-term-ms = <200>;
-            require-prior-idle-ms = <150>;
-            bindings = <&kp>, <&kp>;
         };
     };
 
@@ -56,14 +45,14 @@
 
         layer1 {
             // -----------------------------------------------------------------------------------------
-            // |  TAB | PSCR | F11 | F12 | GRV | TILD |   | ^   | (   | )   | [   | ]   | BSPC |
-            // | CAPS/CTRL | !   | @   | #   | $   | %   |   | LFT | DWN | UP  | RGT | '   |  '   |
+            // |  TAB | PSCR | TRNS | DEL | GRV | TILD |   | ^   | (   | )   | [   | ]   | BSPC |
+            // | ESC/CTRL | !   | @   | #   | $   | %   |   | LFT | DWN | UP  | RGT | '   |  '   |
             // | SHFT | TRNS | TRNS | TRNS | TRNS | TRNS |   | \   | |   | &   | {   | }   | RET  |
             //                    | L2/DEL | L1/BSPC | ADJ/GUI |   | ADJ/GUI | L1/SPC | L2/ENT |
             // Encoder rotation: brightness
             bindings = <
-                &kp TAB       &kp PSCRN &kp F11 &kp F12 &kp GRAVE &kp TILDE     &kp CARET &kp LPAR &kp RPAR &kp LBKT &kp RBKT &kp BSPC
-                &mt LCTRL CAPS &kp EXCL  &kp AT &kp HASH &kp DLLR  &kp PRCNT     &kp LEFT  &kp DOWN &kp UP   &kp RIGHT &kp SQT &kp SQT
+                &kp TAB       &kp PSCRN &trans &kp DEL  &kp GRAVE &kp TILDE     &kp CARET &kp LPAR &kp RPAR &kp LBKT &kp RBKT &kp BSPC
+                &mt LCTRL ESC &kp EXCL  &kp AT &kp HASH &kp DLLR  &kp PRCNT     &kp LEFT  &kp DOWN &kp UP   &kp RIGHT &kp SQT &kp SQT
                 &kp LSHFT     &trans    &trans &trans   &trans    &trans        &kp BSLH  &kp PIPE &kp AMPS &kp LBRC &kp RBRC &kp RET
                                         &lt LAYER2 DEL &trans &lt ADJUST LGUI   &lt ADJUST LGUI &trans &lt LAYER2 RET
             >;
@@ -71,12 +60,12 @@
 
         layer2 {
             // -----------------------------------------------------------------------------------------
-            // |  TAB | NONE | NONE | NONE | NONE | NONE |   | +   | 7   | 8   | 9   | 0   | BSPC |
+            // |  TAB | GUI1 | GUI2 | GUI3 | GUI4 | GUI5 |   | +   | 7   | 8   | 9   | 0   | BSPC |
             // | ESC/CTRL | ALT1 | ALT2 | ALT3 | ALT4 | ALT5 |   | =   | 4   | 5   | 6   | *   |  '   |
             // | SHFT | SHFT | NONE | NONE | NONE | NONE |   | -   | 1   | 2   | 3   | _   | RET  |
             //                    | L2/DEL | L1/BSPC | ADJ/GUI |   | ADJ/GUI | L1/SPC | L2/ENT |
             bindings = <
-                &kp TAB       &none      &none      &none      &none      &none          &kp PLUS  &kp N7 &kp N8 &kp N9 &kp N0    &kp BSPC
+                &kp TAB       &kp LG(N1) &kp LG(N2) &kp LG(N3) &kp LG(N4) &kp LG(N5)     &kp PLUS  &kp N7 &kp N8 &kp N9 &kp N0    &kp BSPC
                 &mt LCTRL ESC &kp LA(N1) &kp LA(N2) &kp LA(N3) &kp LA(N4) &kp LA(N5)     &kp EQUAL &kp N4 &kp N5 &kp N6 &kp STAR  &kp SQT
                 &kp LSHFT     &kp LSHFT  &none      &none      &none      &none          &kp MINUS &kp N1 &kp N2 &kp N3 &kp UNDER &kp RET
                                           &trans &lt LAYER1 BSPC &lt ADJUST LGUI   &lt ADJUST LGUI &lt LAYER1 SPACE &trans
@@ -127,14 +116,14 @@
 
         adjust_layer {
             // -----------------------------------------------------------------------------------------
-            // | BOOTL | BT1 | BT2 | BT3 | BT4 | BT5 |   |     |     |     |     |     | BOOTR |
-            // | BTCLR |     |     |     |     | GAME |   | HUMAN |     |     |     |     |  '   |
-            // | BTCLRALL |     |     |     |     | OUT |   |     |     |     |     |     | RET  |
+            // |  TAB | BOOTL | BT1 | BT2 | BT3 | BT4 |   | BT5 |     |     |     | BOOTR | BSPC |
+            // | ESC/CTRL | BTCLR |     |     |     |     |   |     |     |     |     |     |  '   |
+            // | SHFT |     |     |     |     |     |   |     |     |     |     |     | RET  |
             //                    |     |     |     |   |     |     |     |
             bindings = <
-                &bootloader  &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4   &trans      &trans &trans &trans &trans &bootloader
-                &bt BT_CLR   &trans       &trans       &trans       &trans       &tog GAME      &tog HUMAN  &trans &trans &trans &trans &kp SQT
-                &bt BT_CLR_ALL &trans     &trans       &trans       &trans       &out OUT_TOG   &trans      &trans &trans &trans &trans &kp RET
+                &kp TAB   &bootloader &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3   &bt BT_SEL 4 &trans &trans &trans &bootloader &kp BSPC
+                &mt LCTRL ESC &bt BT_CLR &trans       &trans       &trans       &trans         &trans      &trans &trans &trans &trans &kp SQT
+                &kp LSHFT &trans       &trans       &trans       &trans       &out OUT_TOG   &trans      &trans &trans &trans &trans &kp RET
                                                      &trans       &trans       &trans         &trans      &trans &trans
             >;
         };
@@ -163,75 +152,94 @@
         };
 
         combo_esc {
+            timeout-ms = <50>;
             key-positions = <19 20>;
             bindings = <&kp ESC>;
-            layers = <DEFAULT>;
         };
 
-        combo_tab {
-            key-positions = <14 15>;
-            bindings = <&kp TAB>;
-            layers = <DEFAULT>;
+        combo_bspc {
+            timeout-ms = <50>;
+            key-positions = <20 21>;
+            bindings = <&kp BSPC>;
         };
 
         combo_caps {
+            timeout-ms = <50>;
             key-positions = <15 16>;
             bindings = <&kp CAPS>;
-            layers = <DEFAULT>;
         };
 
-        combo_minus_io {
-            key-positions = <8 9>;
-            bindings = <&kp MINUS>;
-            layers = <DEFAULT>;
+        combo_tab {
+            timeout-ms = <50>;
+            key-positions = <14 15>;
+            bindings = <&kp TAB>;
         };
 
         combo_dquo {
+            timeout-ms = <50>;
             key-positions = <9 10>;
             bindings = <&kp DQT>;
-            layers = <DEFAULT>;
         };
 
         combo_squo {
+            timeout-ms = <50>;
             key-positions = <21 22>;
             bindings = <&kp SQT>;
-            layers = <DEFAULT>;
+        };
+
+        combo_enter {
+            timeout-ms = <50>;
+            key-positions = <19 21>;
+            bindings = <&kp RET>;
+        };
+
+        combo_layer5 {
+            timeout-ms = <50>;
+            key-positions = <37 38>;
+            bindings = <&mo LAYER5>;
         };
 
         combo_fat_arrow {
-            key-positions = <31 32>;
-            bindings = <&fat_arrow>;
-            layers = <DEFAULT>;
-        };
-
-        combo_fat_arrow_fg {
+            timeout-ms = <50>;
             key-positions = <16 17>;
             bindings = <&fat_arrow>;
-            layers = <DEFAULT>;
         };
 
         combo_under {
+            timeout-ms = <50>;
             key-positions = <32 33>;
             bindings = <&kp UNDER>;
-            layers = <DEFAULT>;
         };
 
+
         combo_equal {
+            timeout-ms = <50>;
             key-positions = <18 19>;
             bindings = <&kp EQUAL>;
-            layers = <DEFAULT>;
         };
 
         combo_minus {
+            timeout-ms = <50>;
             key-positions = <30 31>;
             bindings = <&kp MINUS>;
-            layers = <DEFAULT>;
         };
 
         combo_plus {
+            timeout-ms = <50>;
             key-positions = <6 7>;
             bindings = <&kp PLUS>;
-            layers = <DEFAULT>;
+        };
+
+        combo_rpar {
+            timeout-ms = <50>;
+            key-positions = <8 9>;
+            bindings = <&kp RPAR>;
+        };
+
+        combo_lpar {
+            timeout-ms = <50>;
+            key-positions = <2 3>;
+            bindings = <&kp LPAR>;
         };
     };
 };
